@@ -1,0 +1,271 @@
+{
+  "uid": "synology-file-station",
+  "title": "Synology File Station",
+  "tags": [
+    "synology",
+    "storage"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "DS_PROMETHEUS",
+        "type": "datasource",
+        "query": "prometheus",
+        "current": {
+          "text": "Prometheus",
+          "value": ""
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Exporter scrape",
+      "type": "stat",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "synology_filestation_scrape_success",
+          "instant": true,
+          "legendFormat": "{{share}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Accessible shares",
+      "type": "stat",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "synology_filestation_shares",
+          "instant": true,
+          "legendFormat": "{{share}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Scrape duration",
+      "type": "stat",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "synology_filestation_scrape_duration_seconds",
+          "instant": true,
+          "legendFormat": "{{share}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Prometheus target",
+      "type": "stat",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=\"synology-file-station\"}",
+          "instant": true,
+          "legendFormat": "{{share}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Free capacity by share",
+      "type": "timeseries",
+      "description": "Shares on the same volume report the same capacity. Do not sum them.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "synology_filestation_volume_free_bytes",
+          "instant": false,
+          "legendFormat": "{{share}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Volume capacity by share",
+      "type": "timeseries",
+      "description": "Volume capacity is repeated for shares on the same volume.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 5,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "synology_filestation_volume_total_bytes",
+          "instant": false,
+          "legendFormat": "{{share}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Volume used percentage by share",
+      "type": "timeseries",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 16,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * (1 - synology_filestation_volume_free_bytes / synology_filestation_volume_total_bytes)",
+          "instant": false,
+          "legendFormat": "{{share}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Read-only volume",
+      "type": "stat",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 13,
+        "w": 8,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "synology_filestation_volume_readonly",
+          "instant": true,
+          "legendFormat": "{{share}}"
+        }
+      ]
+    }
+  ]
+}
