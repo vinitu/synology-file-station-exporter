@@ -24,7 +24,7 @@ def collect():
             offset = 0
             while True:
                 data = client.call('SYNO.FileStation.List','list_share',2,
-                                   {'offset':offset,'limit':100,'additional':'volume_status'})
+                                   {'offset':offset,'limit':100,'additional':json.dumps(['volume_status'])})
                 batch = data.get('shares', [])
                 shares.extend(batch)
                 offset += len(batch)

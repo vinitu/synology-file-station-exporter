@@ -1,4 +1,5 @@
 import sys
+import json
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -10,6 +11,7 @@ class FakeClient:
     def __enter__(self): return self
     def __exit__(self,*args): return None
     def call(self,*args,**kwargs):
+        assert json.loads(args[3]['additional']) == ['volume_status']
         return {'total':1,'shares':[{'name':'share"one','additional':{'volume_status':{'totalspace':100,'freespace':25,'readonly':False}}}]}
 
 class ExporterTests(unittest.TestCase):
