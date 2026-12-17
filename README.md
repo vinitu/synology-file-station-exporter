@@ -22,3 +22,7 @@ python -m unittest discover -s tests -v
 ```
 
 This independent project uses the DSM File Station API and inherits the configured user's access restrictions.
+
+## Releases
+
+After tests pass on `main`, CI publishes a multi-architecture image with both `sha-<commit>` and `v<major>.<minor>.<patch>` tags, then creates the matching GitHub Release. Pull requests from `major/` or `breaking/` branches bump major; `feature/` or `features/` bump minor; other changes bump patch. A rerun reuses the version already attached to the commit. Existing SHA-pinned deployments remain valid.
